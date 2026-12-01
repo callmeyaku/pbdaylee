@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Lee — Twenty-Six</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          },
+          colors: {
+            velvet: '#07100c',
+            roseGold: '#74b49b',
+            champagne: '#e6d5b8',
+            cream: '#f4f7f5',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background-color: #07100c;
+      color: #f4f7f5;
+      overflow-x: hidden;
+    }
+
+    /* Soft Ambient Light */
+    .ambient-glow {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(130px);
+      pointer-events: none;
+      z-index: 0;
+      transition: transform 2s ease-out, opacity 1.5s ease;
+    }
+
+    /* Chapter Transitions */
+    .chapter {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chapter.active {
+      display: flex;
+    }
+
+    .chapter.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hold-to-Light Ring Animation */
+    .progress-ring__circle {
+      transition: stroke-dashoffset 0.05s linear;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    @keyframes pulseHalo {
+      0%, 100% { transform: scale(1); opacity: 0.35; }
+      50% { transform: scale(1.12); opacity: 0.7; }
+    }
+
+    .halo-pulse {
+      animation: pulseHalo 4s ease-in-out infinite;
+    }
+
+    /* Thought Fade Transition */
+    .thought-text {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .thought-fading {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    /* Pop-Up Flower Bloom Animations */
+    @keyframes flowerUnfurl {
+      0% { transform: scale(0.2) rotate(-18deg); opacity: 0; }
+      65% { transform: scale(1.06) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes petalSway {
+      0%, 100% { transform: rotate(-2deg) scale(1); }
+      50% { transform: rotate(2.5deg) scale(1.03); }
+    }
+
+    @keyframes floatPetal {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(-220px) translateX(var(--drift, 30px)) rotate(240deg); opacity: 0; }
+    }
+
+    .flower-bloom-enter {
+      animation: flowerUnfurl 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .flower-sway {
+      transform-origin: 50% 85%;
+      animation: petalSway 5s ease-in-out infinite;
+    }
+
+    .floating-petal {
+      position: fixed;
+      pointer-events: none;
+      z-index: 40;
+      animation: floatPetal var(--duration, 4s) ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-roseGold/20 selection:text-cream">
+
+  <!-- Ambient Velvet Lighting -->
+  <div id="orb-1" class="ambient-glow w-[26rem] h-[26rem] bg-roseGold/12 -top-24 left-1/2 -translate-x-1/2"></div>
+  <div id="orb-2" class="ambient-glow w-[22rem] h-[22rem] bg-champagne/8 bottom-0 right-0"></div>
+
+  <!-- Subtle Floating Stardust Canvas -->
+  <canvas id="stardust-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Minimal Top Chapter Label -->
+  <header class="relative z-10 pt-8 pb-2 text-center">
+    <span id="chapter-roman" class="text-[10px] uppercase tracking-[0.35em] text-roseGold/70 font-normal">
+      Chapter I — Twenty-Six
+    </span>
+  </header>
+
+  <!-- Main Generous Negative-Space Stage -->
+  <main class="relative z-10 flex-1 w-full max-w-2xl mx-auto px-6 flex flex-col justify-center items-center">
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER I: TWENTY-SIX (HOLD TO LIGHT HER WISH)            -->
+    <!-- ========================================================= -->
+    <section id="chapter-1" class="chapter active visible flex-col items-center text-center w-full space-y-10">
+      <div class="space-y-4">
+        <p class="text-xs uppercase tracking-[0.28em] text-champagne/75 font-light">
+          December 2, 2026 • Happy 26th Birthday, Lee
+        </p>
+        <h1 class="font-serif text-4xl sm:text-6xl font-normal tracking-tight leading-[1.12] text-cream">
+          Twenty-six years of light,
+          <span class="block italic text-roseGold mt-1">
+            and my favorite chapter is you.
+          </span>
+        </h1>
+      </div>
+
+      <!-- Single Minimalist Interactive Element: Hold to Light Ring -->
+      <div class="flex flex-col items-center space-y-5 pt-2">
+        <div
+          id="hold-trigger"
+          class="relative w-32 h-32 flex items-center justify-center cursor-pointer touch-none"
+          aria-label="Press and hold to light Lee's 26th wish"
+        >
+          <!-- Soft Ambient Halo -->
+          <div id="wish-halo" class="absolute inset-2 rounded-full bg-roseGold/15 blur-xl halo-pulse transition-all duration-700"></div>
+
+          <!-- Progress Ring SVG -->
+          <svg class="w-32 h-32 relative z-10" viewBox="0 0 120 120">
+            <circle
+              cx="60" cy="60" r="52"
+              fill="none"
+              stroke="rgba(116, 180, 155, 0.18)"
+              stroke-width="1.25"
+            />
+            <circle
+              id="progress-circle"
+              class="progress-ring__circle"
+              cx="60" cy="60" r="52"
+              fill="none"
+              stroke="#74b49b"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-dasharray="326.72"
+              stroke-dashoffset="326.72"
+            />
+          </svg>
+
+          <!-- Center Star / Flame Point -->
+          <div id="center-spark" class="absolute w-2.5 h-2.5 rounded-full bg-champagne shadow-[0_0_16px_#e6d5b8] transition-all duration-500"></div>
+        </div>
+
+        <p id="hold-hint" class="text-[11px] uppercase tracking-[0.24em] text-cream/50 transition-opacity duration-500">
+          Press &amp; hold to make your wish
+        </p>
+
+        <!-- Revealed after holding -->
+        <div id="wish-revealed" class="hidden space-y-6 pt-2 animate-fade-in">
+          <p class="font-serif italic text-2xl sm:text-3xl text-champagne">
+            “Your wish is lit, my love. May 26 bring us closer than ever.”
+          </p>
+          <button
+            onclick="goToChapter(2)"
+            class="text-xs uppercase tracking-[0.28em] text-roseGold hover:text-cream border-b border-roseGold/40 pb-1.5 transition"
+          >
+            Continue to Chapter II →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER II: 26 LITTLE TRUTHS (TAP-TO-CYCLE CONSTELLATION) -->
+    <!-- ========================================================= -->
+    <section id="chapter-2" class="chapter flex-col items-center text-center w-full space-y-10">
+      <p id="reason-counter" class="text-xs uppercase tracking-[0.35em] text-roseGold/80 font-light">
+        01 / 26
+      </p>
+
+      <!-- Single Thought Display -->
+      <div
+        onclick="nextReason()"
+        class="min-h-[11rem] sm:min-h-[13rem] flex items-center justify-center cursor-pointer px-4"
+        title="Tap to read the next truth"
+      >
+        <blockquote id="reason-display" class="thought-text font-serif italic text-3xl sm:text-5xl font-normal leading-snug text-cream max-w-xl">
+          “How a single notification from you can turn my entire day around.”
+        </blockquote>
+      </div>
+
+      <!-- Subtle Minimalist Controls -->
+      <div class="flex flex-col items-center space-y-6">
+        <button
+          onclick="nextReason()"
+          class="text-[11px] uppercase tracking-[0.26em] text-cream/50 hover:text-champagne transition py-2 px-4"
+        >
+          Tap anywhere for next truth ↻
+        </button>
+
+        <button
+          onclick="goToChapter(3)"
+          class="text-xs uppercase tracking-[0.28em] text-roseGold hover:text-cream border-b border-roseGold/40 pb-1.5 transition"
+        >
+          Read Your Letter →
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER III: A LETTER (WAX SEAL -> EDITORIAL LETTER)      -->
+    <!-- ========================================================= -->
+    <section id="chapter-3" class="chapter flex-col items-center w-full">
+      <!-- Unopened Wax Seal State -->
+      <div id="seal-view" class="flex flex-col items-center text-center space-y-8 py-8">
+        <p class="text-xs uppercase tracking-[0.3em] text-champagne/70">
+          A private note for your 26th
+        </p>
+
+        <button
+          onclick="unsealLetter()"
+          aria-label="Break wax seal to read letter"
+          class="group relative w-28 h-28 rounded-full bg-gradient-to-br from-[#386e58] via-[#224738] to-[#11261d] border border-roseGold/35 shadow-[0_18px_45px_rgba(0,0,0,0.65)] flex items-center justify-center transition-transform duration-500 hover:scale-105 active:scale-95"
+        >
+          <span class="w-20 h-20 rounded-full border border-champagne/25 flex items-center justify-center font-serif italic text-3xl text-champagne group-hover:text-cream transition">
+            L
+          </span>
+        </button>
+
+        <p class="text-[11px] uppercase tracking-[0.25em] text-cream/45">
+          Tap the seal to open
+        </p>
+      </div>
+
+      <!-- Opened Editorial Love Letter -->
+      <article id="letter-view" class="hidden opacity-0 transition-opacity duration-1000 w-full max-w-xl space-y-7 text-left py-4">
+        <div class="border-b border-roseGold/15 pb-4 flex items-baseline justify-between">
+          <h2 class="font-serif italic text-3xl sm:text-4xl text-champagne">My love, Lee,</h2>
+          <span class="text-[10px] uppercase tracking-[0.28em] text-cream/40">December 2, 2026 • Twenty-Six</span>
+        </div>
+
+        <div class="space-y-5 font-light text-base sm:text-[17px] leading-[1.85] text-cream/85">
+          <p>
+            Happy 26th birthday, my love. Even though miles still separate us, you have managed to become the closest, warmest part of my every single day.
+          </p>
+          <p>
+            From our late-night calls to our Valorant matches—where you will always be my best and only duo—every moment with you is my favorite. I cherish all our playful <em>asaran</em>, your laugh through my headset, and the effortless comfort of just having you by my side.
+          </p>
+          <p>
+            I also want to say sorry for the things I’ve done in the past that made you feel not good. Every day, I only want to know you better, love you more thoughtfully, and do everything I can to make this relationship work out.
+          </p>
+          <p>
+            Thank you for everything, and for all the care and love you give me every day. Today, I’m celebrating the kind, radiant soul you are, and counting down the days until I finally get to celebrate your birthday right beside you in person.
+          </p>
+        </div>
+
+        <footer class="pt-4 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="font-serif italic text-xl text-roseGold">I love you more — forever yours, across every mile ♥</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <button
+              onclick="openFlowerPopup()"
+              class="text-[11px] uppercase tracking-[0.22em] text-roseGold hover:text-cream border border-roseGold/30 hover:border-roseGold/70 rounded-full px-3.5 py-1.5 transition"
+            >
+              ✿ A flower for you
+            </button>
+            <button
+              onclick="replayExperience()"
+              class="text-[11px] uppercase tracking-[0.25em] text-cream/45 hover:text-champagne transition"
+            >
+              ↺ Replay
+            </button>
+          </div>
+        </footer>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- POP-UP BOTANICAL FLOWER OVERLAY (CHAPTER III SURPRISE)    -->
+  <!-- ========================================================= -->
+  <div
+    id="flower-modal"
+    onclick="closeFlowerPopup(event)"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#040a07]/80 backdrop-blur-md px-6 transition-opacity duration-500 opacity-0"
+  >
+    <div
+      id="flower-card"
+      onclick="event.stopPropagation()"
+      class="relative w-full max-w-sm rounded-3xl bg-gradient-to-b from-[#0d1f17] to-[#07100c] border border-roseGold/25 p-8 text-center shadow-[0_24px_80px_rgba(0,0,0,0.75)] space-y-6"
+    >
+      <!-- Ambient Glow Behind Flower -->
+      <div class="absolute top-12 left-1/2 -translate-x-1/2 w-44 h-44 rounded-full bg-roseGold/20 blur-2xl pointer-events-none"></div>
+
+      <!-- Animated SVG Botanical Bloom -->
+      <div id="flower-art" class="relative mx-auto w-44 h-44 flex items-center justify-center">
+        <svg viewBox="0 0 200 200" class="w-full h-full flower-sway overflow-visible">
+          <defs>
+            <radialGradient id="petalOuter" cx="50%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#f5e6cc" />
+              <stop offset="55%" stop-color="#9ad1b9" />
+              <stop offset="100%" stop-color="#386e58" />
+            </radialGradient>
+            <radialGradient id="petalInner" cx="50%" cy="25%" r="75%">
+              <stop offset="0%" stop-color="#fff8eb" />
+              <stop offset="60%" stop-color="#e6d5b8" />
+              <stop offset="100%" stop-color="#74b49b" />
+            </radialGradient>
+            <radialGradient id="flowerCore" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff5d6" />
+              <stop offset="60%" stop-color="#e6c280" />
+              <stop offset="100%" stop-color="#9c7a3c" />
+            </radialGradient>
+          </defs>
+
+          <!-- Stem & Leaves -->
+          <path d="M100 115 Q96 155 100 192" stroke="#4d8a70" stroke-width="3.5" stroke-linecap="round" fill="none" />
+          <path d="M99 152 C74 142, 62 155, 76 168 C86 175, 96 162, 99 152 Z" fill="#3a7059" />
+          <path d="M100 142 C125 130, 138 144, 124 157 C114 165, 103 153, 100 142 Z" fill="#4d8a70" />
+
+          <!-- Outer Petals (8 symmetrical petals) -->
+          <g transform="translate(100, 92)">
+            <ellipse cx="0" cy="-34" rx="16" ry="34" fill="url(#petalOuter)" opacity="0.92" transform="rotate(0)" />
+            <ellipse cx="0" cy="-34" rx="16" ry="34" fill="url(#petalOuter)" opacity="0.92" transform="rotate(45)" />
+            <ellipse cx="0" cy="-34" rx="16" ry="34" fill="url(#petalOuter)" opacity="0.92" transform="rotate(90)" />
+            <ellipse cx="0" cy="-34" rx="16" ry="34" fill="url(#petalOuter)" opacity="0.92" transform="rotate(135)" />
+            <ellipse cx="0" cy="-34" rx="16" ry="34" fill="url(#petalOuter)" opacity="0.92" transform="rotate(180)" />
+            <ellipse cx="0" cy="-34" rx="16" ry="34" fill="url(#petalOuter)" opacity="0.92" transform="rotate(225)" />
+            <ellipse cx="0" cy="-34" rx="16" ry="34" fill="url(#petalOuter)" opacity="0.92" transform="rotate(270)" />
+            <ellipse cx="0" cy="-34" rx="16" ry="34" fill="url(#petalOuter)" opacity="0.92" transform="rotate(315)" />
+
+            <!-- Inner Petals -->
+            <ellipse cx="0" cy="-22" rx="12" ry="23" fill="url(#petalInner)" transform="rotate(22.5)" />
+            <ellipse cx="0" cy="-22" rx="12" ry="23" fill="url(#petalInner)" transform="rotate(67.5)" />
+            <ellipse cx="0" cy="-22" rx="12" ry="23" fill="url(#petalInner)" transform="rotate(112.5)" />
+            <ellipse cx="0" cy="-22" rx="12" ry="23" fill="url(#petalInner)" transform="rotate(157.5)" />
+            <ellipse cx="0" cy="-22" rx="12" ry="23" fill="url(#petalInner)" transform="rotate(202.5)" />
+            <ellipse cx="0" cy="-22" rx="12" ry="23" fill="url(#petalInner)" transform="rotate(247.5)" />
+            <ellipse cx="0" cy="-22" rx="12" ry="23" fill="url(#petalInner)" transform="rotate(292.5)" />
+            <ellipse cx="0" cy="-22" rx="12" ry="23" fill="url(#petalInner)" transform="rotate(337.5)" />
+
+            <!-- Glowing Center -->
+            <circle cx="0" cy="0" r="13" fill="url(#flowerCore)" />
+            <circle cx="-3" cy="-3" r="2" fill="#ffffff" opacity="0.8" />
+            <circle cx="4" cy="2" r="1.5" fill="#ffffff" opacity="0.65" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="space-y-2 relative z-10">
+        <p class="text-[10px] uppercase tracking-[0.3em] text-roseGold/80">For My Favorite Duo</p>
+        <h3 class="font-serif italic text-2xl sm:text-3xl text-cream">
+          A flower that never fades, just for you, Lee.
+        </h3>
+        <p class="text-xs text-cream/65 font-light leading-relaxed pt-1">
+          Until I can hand you a real bouquet in person, keep this one close on your 26th birthday.
+        </p>
+      </div>
+
+      <div class="pt-2 flex items-center justify-center gap-3 relative z-10">
+        <button
+          onclick="spawnPetalBurst()"
+          class="text-[11px] uppercase tracking-[0.22em] text-champagne hover:text-cream bg-roseGold/15 hover:bg-roseGold/25 border border-roseGold/30 rounded-full px-4 py-2 transition"
+        >
+          ✦ Scatter Petals
+        </button>
+        <button
+          onclick="closeFlowerPopup()"
+          class="text-[11px] uppercase tracking-[0.22em] text-cream/60 hover:text-cream px-4 py-2 transition"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MINIMAL BOTTOM CHAPTER DOT INDICATOR (3 CHAPTERS)         -->
+  <!-- ========================================================= -->
+  <footer class="relative z-20 pb-8 pt-4 flex flex-col items-center gap-3">
+    <div class="flex items-center gap-4" role="tablist" aria-label="Birthday Chapters">
+      <button onclick="goToChapter(1)" data-dot="1" aria-label="Chapter 1"
+        class="chapter-dot w-2 h-2 rounded-full bg-roseGold scale-125 transition-all duration-300"></button>
+      <button onclick="goToChapter(2)" data-dot="2" aria-label="Chapter 2"
+        class="chapter-dot w-2 h-2 rounded-full bg-cream/25 hover:bg-cream/50 transition-all duration-300"></button>
+      <button onclick="goToChapter(3)" data-dot="3" aria-label="Chapter 3"
+        class="chapter-dot w-2 h-2 rounded-full bg-cream/25 hover:bg-cream/50 transition-all duration-300"></button>
+    </div>
+  </footer>
+
+  <script>
+    // Chapter Metadata (3 Chapters)
+    const chapterTitles = {
+      1: 'Chapter I — Twenty-Six',
+      2: 'Chapter II — 26 Little Truths',
+      3: 'Chapter III — A Letter'
+    };
+
+    // 26 Intimate Never-Met / Online Long-Distance Micro-Notes for Lee
+    const reasonsForLee = [
+      '“How a single notification from you can turn my entire day around.”',
+      '“The way your voice through the phone already feels like coming home.”',
+      '“Falling asleep on call together just to bridge the miles between us.”',
+      '“Daydreaming about the very first time I finally get to hold you in person.”',
+      '“The quiet comfort of knowing we’re looking up at the same night sky.”',
+      '“Your laugh through the speaker—my favorite sound in the entire world.”',
+      '“How effortless it feels to love you, even before we’ve ever met face-to-face.”',
+      '“The way you make every mile between us feel small compared to what we have.”',
+      '“Waking up to your good morning messages before the rest of the world stirs.”',
+      '“How every screen between us disappears the moment I see your smile on camera.”',
+      '“The patience, grace, and devotion you pour into loving me from afar.”',
+      '“Sharing our everyday routines—random updates, tired sighs, and late-night thoughts.”',
+      '“How safe and understood I feel with you, even across a screen.”',
+      '“The way you remember the smallest details from our late-night calls.”',
+      '“Counting down the days until ‘online’ finally turns into ‘right beside you.’”',
+      '“How knowing I get to meet you one day makes every single kilometer worth it.”',
+      '“The sleepy softness in your voice right before we say goodnight on call.”',
+      '“How you show up for me across the distance in ways no one else ever could.”',
+      '“Watching movies together over call and laughing at the exact same second.”',
+      '“Your strength on the hard days when all we want is to reach through the screen.”',
+      '“The way your eyes light up on FaceTime whenever you tell me about your day.”',
+      '“How never having met yet hasn’t stopped my heart from knowing you’re my person.”',
+      '“Dreaming about that first real hug and the moment I finally hear your laugh in person.”',
+      '“That out of everyone in the online world, my heart somehow found you.”',
+      '“Celebrating your 26th from afar today, knowing our first meeting is still ahead of us.”',
+      '“Because you are Lee—worth every mile, every wait, and every heartbeat until we meet.”'
+    ];
+
+    let activeChapter = 1;
+    let reasonIndex = 0;
+    let wishLit = false;
+    let stardustBoost = 1;
+
+    // 1. Chapter Navigation
+    function goToChapter(num) {
+      if (num === activeChapter) return;
+
+      const currentEl = document.getElementById(`chapter-${activeChapter}`);
+      const nextEl = document.getElementById(`chapter-${num}`);
+
+      currentEl.classList.remove('visible');
+      setTimeout(() => {
+        currentEl.classList.remove('active');
+        nextEl.classList.add('active');
+        void nextEl.offsetWidth; // Trigger reflow for smooth transition
+        nextEl.classList.add('visible');
+      }, 350);
+
+      activeChapter = num;
+      document.getElementById('chapter-roman').textContent = chapterTitles[num];
+
+      // Update Minimalist Bottom Dots
+      document.querySelectorAll('.chapter-dot').forEach(dot => {
+        const dotNum = parseInt(dot.dataset.dot, 10);
+        if (dotNum === num) {
+          dot.classList.remove('bg-cream/25');
+          dot.classList.add('bg-roseGold', 'scale-125');
+        } else {
+          dot.classList.remove('bg-roseGold', 'scale-125');
+          dot.classList.add('bg-cream/25');
+        }
+      });
+    }
+
+    // 2. Chapter I: Hold-to-Light Ring Logic
+    function initHoldToLight() {
+      const trigger = document.getElementById('hold-trigger');
+      const circle = document.getElementById('progress-circle');
+      const spark = document.getElementById('center-spark');
+      const halo = document.getElementById('wish-halo');
+      const hint = document.getElementById('hold-hint');
+      const revealed = document.getElementById('wish-revealed');
+
+      const radius = 52;
+      const circumference = 2 * Math.PI * radius;
+      circle.style.strokeDasharray = `${circumference} ${circumference}`;
+      circle.style.strokeDashoffset = circumference;
+
+      let progress = 0;
+      let isHolding = false;
+      let animFrame;
+
+      function updateRing() {
+        if (wishLit) return;
+
+        if (isHolding) {
+          progress = Math.min(100, progress + 1.4);
+          stardustBoost = 1 + (progress / 100) * 3.5;
+          spark.style.transform = `scale(${1 + (progress / 100) * 1.6})`;
+          halo.style.opacity = 0.35 + (progress / 100) * 0.55;
+        } else {
+          progress = Math.max(0, progress - 2.2);
+          stardustBoost = Math.max(1, stardustBoost - 0.15);
+          spark.style.transform = `scale(${1 + (progress / 100) * 1.6})`;
+        }
+
+        const offset = circumference - (progress / 100) * circumference;
+        circle.style.strokeDashoffset = offset;
+
+        if (progress >= 100 && !wishLit) {
+          wishLit = true;
+          stardustBoost = 2.2;
+          spark.classList.add('scale-[2.6]', 'bg-cream');
+          halo.classList.add('bg-champagne/35', 'scale-150');
+          hint.classList.add('hidden');
+          revealed.classList.remove('hidden');
+          return;
+        }
+
+        if (progress > 0 || isHolding) {
+          animFrame = requestAnimationFrame(updateRing);
+        }
+      }
+
+      const startHold = (e) => {
+        if (wishLit) return;
+        e.preventDefault();
+        isHolding = true;
+        cancelAnimationFrame(animFrame);
+        animFrame = requestAnimationFrame(updateRing);
+      };
+
+      const endHold = () => {
+        isHolding = false;
+      };
+
+      trigger.addEventListener('mousedown', startHold);
+      trigger.addEventListener('touchstart', startHold, { passive: false });
+      window.addEventListener('mouseup', endHold);
+      window.addEventListener('touchend', endHold);
+    }
+
+    // 3. Chapter II: Single-Thought Constellation Switcher
+    function nextReason() {
+      const display = document.getElementById('reason-display');
+      const counter = document.getElementById('reason-counter');
+
+      display.classList.add('thought-fading');
+      setTimeout(() => {
+        reasonIndex = (reasonIndex + 1) % reasonsForLee.length;
+        display.textContent = reasonsForLee[reasonIndex];
+        const formattedNum = String(reasonIndex + 1).padStart(2, '0');
+        counter.textContent = `${formattedNum} / 26`;
+        display.classList.remove('thought-fading');
+      }, 320);
+    }
+
+    // 4. Chapter III: Wax-Sealed Letter Unseal
+    function unsealLetter() {
+      const sealView = document.getElementById('seal-view');
+      const letterView = document.getElementById('letter-view');
+
+      sealView.style.opacity = '0';
+      sealView.style.transition = 'opacity 0.45s ease';
+      setTimeout(() => {
+        sealView.classList.add('hidden');
+        letterView.classList.remove('hidden');
+        void letterView.offsetWidth;
+        letterView.classList.remove('opacity-0');
+        letterView.classList.add('opacity-100');
+
+        // Automatically bloom the pop-up flower after she opens the letter
+        setTimeout(() => {
+          openFlowerPopup();
+        }, 900);
+      }, 420);
+    }
+
+    // 4b. Pop-Up Flower Modal & Petal Burst Effects
+    function openFlowerPopup() {
+      const modal = document.getElementById('flower-modal');
+      const card = document.getElementById('flower-card');
+      const art = document.getElementById('flower-art');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      void modal.offsetWidth;
+      modal.classList.remove('opacity-0');
+      modal.classList.add('opacity-100');
+
+      card.classList.remove('flower-bloom-enter');
+      art.classList.remove('flower-bloom-enter');
+      void card.offsetWidth;
+      card.classList.add('flower-bloom-enter');
+      art.classList.add('flower-bloom-enter');
+
+      stardustBoost = 2.6;
+      spawnPetalBurst();
+    }
+
+    function closeFlowerPopup(e) {
+      if (e && e.target !== document.getElementById('flower-modal')) return;
+      const modal = document.getElementById('flower-modal');
+      modal.classList.remove('opacity-100');
+      modal.classList.add('opacity-0');
+      stardustBoost = 1.2;
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 400);
+    }
+
+    function spawnPetalBurst() {
+      const colors = ['#74b49b', '#9ad1b9', '#e6d5b8', '#f5e6cc'];
+      for (let i = 0; i < 22; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'floating-petal';
+        const size = Math.random() * 10 + 8;
+        const startX = window.innerWidth * 0.25 + Math.random() * (window.innerWidth * 0.5);
+        const startY = window.innerHeight * 0.55 + Math.random() * 120;
+        const drift = (Math.random() - 0.5) * 180;
+        const duration = (Math.random() * 2 + 2.6).toFixed(2);
+        const color = colors[Math.floor(Math.random() * colors.length)];
+
+        petal.style.left = `${startX}px`;
+        petal.style.top = `${startY}px`;
+        petal.style.setProperty('--drift', `${drift}px`);
+        petal.style.setProperty('--duration', `${duration}s`);
+        petal.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 20 20"><path d="M10 1 C15 6, 17 14, 10 19 C3 14, 5 6, 10 1 Z" fill="${color}" opacity="0.85"/></svg>`;
+
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), parseFloat(duration) * 1000);
+      }
+    }
+
+    // 5. Replay Experience from Beginning
+    function replayExperience() {
+      closeFlowerPopup();
+      // Reset Wish Ring
+      wishLit = false;
+      stardustBoost = 1;
+      const circle = document.getElementById('progress-circle');
+      circle.style.strokeDashoffset = 2 * Math.PI * 52;
+      const spark = document.getElementById('center-spark');
+      spark.style.transform = 'scale(1)';
+      spark.classList.remove('scale-[2.6]', 'bg-cream');
+      const halo = document.getElementById('wish-halo');
+      halo.classList.remove('bg-champagne/35', 'scale-150');
+      halo.style.opacity = '0.35';
+      document.getElementById('hold-hint').classList.remove('hidden');
+      document.getElementById('wish-revealed').classList.add('hidden');
+
+      // Reset Reason Counter
+      reasonIndex = 0;
+      document.getElementById('reason-counter').textContent = '01 / 26';
+      document.getElementById('reason-display').textContent = reasonsForLee[0];
+
+      // Reset Seal
+      const sealView = document.getElementById('seal-view');
+      const letterView = document.getElementById('letter-view');
+      letterView.classList.add('hidden', 'opacity-0');
+      letterView.classList.remove('opacity-100');
+      sealView.classList.remove('hidden');
+      sealView.style.opacity = '1';
+
+      goToChapter(1);
+    }
+
+    // 6. Subtle Floating Stardust Constellation Canvas
+    function initStardustCanvas() {
+      const canvas = document.getElementById('stardust-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      const particles = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < 38; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.4 + 0.4,
+          vx: (Math.random() - 0.5) * 0.18,
+          vy: -(Math.random() * 0.22 + 0.06),
+          alpha: Math.random() * 0.5 + 0.15,
+          rose: Math.random() > 0.45
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.x += p.vx * stardustBoost;
+          p.y += p.vy * stardustBoost;
+
+          if (p.y < -10) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.rose
+            ? `rgba(116, 180, 155, ${p.alpha})`
+            : `rgba(230, 213, 184, ${p.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+
+    // Initialize on Window Load
+    window.onload = function () {
+      initHoldToLight();
+      initStardustCanvas();
+    };
+  </script>
+</body>
+</html>
